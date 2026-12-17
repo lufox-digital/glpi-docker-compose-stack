@@ -179,7 +179,7 @@ services:
   # read-only. Runs once on every `up`; idempotent.
   # ---------------------------------------------------------------------
   app-assets:
-    image: ghcr.io/lufox-digital/glpi-php-fpm:${GLPI_IMAGE_TAG:-latest}
+    image: ${GLPI_IMAGE:-ghcr.io/lufox-digital/glpi-php-fpm}:${GLPI_IMAGE_TAG:-latest}
     restart: "no"
     mem_limit: 128m
     cpus: 0.25
@@ -221,7 +221,7 @@ services:
   # mounted off the read-only code root.
   # ---------------------------------------------------------------------
   app:
-    image: ghcr.io/lufox-digital/glpi-php-fpm:${GLPI_IMAGE_TAG:-latest}
+    image: ${GLPI_IMAGE:-ghcr.io/lufox-digital/glpi-php-fpm}:${GLPI_IMAGE_TAG:-latest}
     restart: unless-stopped
     mem_limit: 1.5g
     cpus: 2.0

@@ -79,7 +79,8 @@ deployment of [GLPI](https://glpi-project.org/) built around a purpose-built
 - `compose.yml` pulled `glpi-php-fpm`, `ofelia` and `phpbu-docker` from
   `ghcr.io/netresearch`, where the images are no longer rebuilt. They now come
   from `ghcr.io/lufox-digital`. A deployment that mirrors or allow-lists image
-  sources has to add the new location.
+  sources has to add the new location. `GLPI_IMAGE` selects another repository,
+  for example for a dated tag that exists only under the old name.
 
 ### Security
 

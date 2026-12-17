@@ -64,7 +64,7 @@ patching and accept that the base moves under you.
 
 ```bash
 # 1. pick the tag in .env
-GLPI_IMAGE_TAG=12.0.0          # or a dated tag, e.g. 12.0.0-20261008
+GLPI_IMAGE_TAG=12.0.3          # or a dated tag, e.g. 12.0.3-20261216
 
 # 2. pull + recreate + follow the app log
 make upgrade                   # = make pull && docker compose up -d && make logs-app

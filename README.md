@@ -91,6 +91,7 @@ passwords). Key variables:
 | Variable | Default | Purpose |
 |---|---|---|
 | `GLPI_IMAGE_TAG` | `latest` | image tag to run (pin to a version in prod) |
+| `GLPI_IMAGE` | `ghcr.io/lufox-digital/glpi-php-fpm` | image repository; change it only for a tag the default does not carry |
 | `GLPI_DB_NAME` / `GLPI_DB_USER` / `GLPI_DB_PASSWORD` | `glpi` / `glpi` / — | database |
 | `DB_ROOT_PASSWORD` | — | MariaDB root (init only) |
 | `GLPI_CACHE_DSN` | `redis://valkey:6379` | GLPI cache backend |
