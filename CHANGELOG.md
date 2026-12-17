@@ -76,6 +76,14 @@ deployment of [GLPI](https://glpi-project.org/) built around a purpose-built
   on the order in which the Docker engine applies the mounts, that tmpfs covered
   the php-fpm socket volume at `/run/php-fpm`, and every PHP request returned
   502 (seen on Docker 29.8). The tmpfs now covers only `/run/nginx`.
+- `compose.yml` pulled `glpi-php-fpm`, `ofelia` and `phpbu-docker` from
+  `ghcr.io/netresearch`, where the images are no longer rebuilt. They now come
+  from `ghcr.io/lufox-digital`. A deployment that mirrors or allow-lists image
+  sources has to add the new location. `GLPI_IMAGE` selects another repository,
+  for example for a dated tag that exists only under the old name.
+- `app-assets` had a memory limit of 128 MB but copies 208 MB of files, and
+  `docker compose up` sometimes failed with exit code 137 at this service. The
+  limit is now 512 MB.
 
 ### Security
 

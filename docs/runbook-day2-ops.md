@@ -64,7 +64,7 @@ patching and accept that the base moves under you.
 
 ```bash
 # 1. pick the tag in .env
-GLPI_IMAGE_TAG=12.0.0          # or a dated tag, e.g. 12.0.0-20261008
+GLPI_IMAGE_TAG=12.0.3          # or a dated tag, e.g. 12.0.3-20261216
 
 # 2. pull + recreate + follow the app log
 make upgrade                   # = make pull && docker compose up -d && make logs-app
@@ -295,7 +295,7 @@ Consequences and mitigations:
 - **Security:** mounting the docker socket — even read-only — is effectively
   root on the host (you can exec into any container and reach the host
   filesystem). Treat `scheduler` as a privileged component, don't expose it,
-  and keep `ghcr.io/netresearch/ofelia` current.
+  and keep `ghcr.io/lufox-digital/ofelia` current.
 
 If ofelia can't reach the socket (SELinux, rootless/podman socket path), the
 container exits immediately and `docker compose logs scheduler` says so. A
@@ -336,15 +336,15 @@ maintenance.
 
 ### Daily rebuild produced a broken floating tag
 
-A floating tag (`latest`/`12`/`12.0`/`12.0.0`) pulled today is broken. Roll
+A floating tag (`latest`/`12`/`12.0`/`12.0.3`) pulled today is broken. Roll
 back to the last-good **dated, immutable** tag of the **same** GLPI version
 (a tag of an older GLPI major needs a database restore, see above):
 
 ```bash
 # 1. list dated tags (needs `crane`, or use the ghcr.io package UI)
-crane ls ghcr.io/netresearch/glpi-php-fpm | grep -E '^12\.0\.0-[0-9]{8}$' | sort -r | head
+crane ls ghcr.io/lufox-digital/glpi-php-fpm | grep -E '^12\.0\.3-[0-9]{8}$' | sort -r | head
 # 2. pin it
-echo 'GLPI_IMAGE_TAG=12.0.0-20261008' >> .env
+echo 'GLPI_IMAGE_TAG=12.0.3-20261216' >> .env
 # 3. re-up (both app and app-assets follow GLPI_IMAGE_TAG)
 docker compose pull
 docker compose up -d
@@ -376,10 +376,10 @@ make health            # aggregated health of every service
 | `db` | `mariadb:11` | database, binlog enabled (PITR-ready) |
 | `valkey` | `valkey/valkey:9-alpine` | GLPI `core` cache |
 | `app-assets` | `glpi-php-fpm` | one-shot: syncs `public/` into the web volume |
-| `app` | `ghcr.io/netresearch/glpi-php-fpm` | php-fpm + GLPI code |
+| `app` | `ghcr.io/lufox-digital/glpi-php-fpm` | php-fpm + GLPI code |
 | `web` | `nginx:alpine` | serves `public/` statics + FastCGI to `app` |
-| `scheduler` | `ghcr.io/netresearch/ofelia` | label-driven cron (`glpi-cron`, `glpi-heartbeat`, `glpi-backup`) |
-| `backup` | `ghcr.io/netresearch/phpbu-docker` | nightly DB + files + config archives |
+| `scheduler` | `ghcr.io/lufox-digital/ofelia` | label-driven cron (`glpi-cron`, `glpi-heartbeat`, `glpi-backup`) |
+| `backup` | `ghcr.io/lufox-digital/phpbu-docker` | nightly DB + files + config archives |
 
 | Volume | Mount | Holds |
 |---|---|---|

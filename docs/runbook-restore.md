@@ -232,10 +232,16 @@ If the problem is a broken image, not lost data, pin a previous **dated,
 immutable** tag instead of restoring data:
 
 ```bash
-# .env: GLPI_IMAGE_TAG=12.0.0-20261008
+# .env: GLPI_IMAGE_TAG=12.0.3-20261216
 docker compose pull
 docker compose up -d
 ```
+
+Dated tags from before 2026-12-04 exist only under the former name
+`ghcr.io/netresearch`. To run one, also set
+`GLPI_IMAGE=ghcr.io/netresearch/glpi-php-fpm` in `.env` and verify the image
+first as described in [SECURITY.md](../SECURITY.md): that name now belongs to
+another organisation. Remove the line again when you return to a current tag.
 
 GLPI migrations are **forward-only**: don't put an *older* image on a database
 already migrated by a *newer* one — that errors. In that case do a full DB +
