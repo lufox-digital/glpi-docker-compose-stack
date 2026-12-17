@@ -181,7 +181,8 @@ services:
   app-assets:
     image: ${GLPI_IMAGE:-ghcr.io/lufox-digital/glpi-php-fpm}:${GLPI_IMAGE_TAG:-latest}
     restart: "no"
-    mem_limit: 128m
+    # The copied files count against this limit as page cache: about 220 MB.
+    mem_limit: 512m
     cpus: 0.25
     logging: *logging
     entrypoint: ["/bin/sh", "-c"]
