@@ -72,6 +72,8 @@ deployment of [GLPI](https://glpi-project.org/) built around a purpose-built
 
 ### Fixed
 
+- nginx passes `/plugins/` to GLPI. Before, it answered every stylesheet and
+  script of a plugin with 404, because it looked for them under `public/`.
 - nginx kept its PID file on a tmpfs over `/var/run`, which is `/run`. Depending
   on the order in which the Docker engine applies the mounts, that tmpfs covered
   the php-fpm socket volume at `/run/php-fpm`, and every PHP request returned

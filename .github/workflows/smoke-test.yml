@@ -153,6 +153,20 @@ jobs:
           done
           [ "$rc" -eq 0 ] || { docker compose logs web --tail=50; exit 1; }
 
+      - name: Assert nginx hands plugin assets to GLPI (regression guard)
+        env:
+          PORT: '8080'
+        run: |
+          set -eu
+          # Plugin stylesheets and scripts are outside public/, only GLPI can
+          # serve them. No plugin is installed here, so GLPI answers 404 too;
+          # nginx's own 404 page is the sign that the request never got there.
+          body=$(curl -sS "http://127.0.0.1:${PORT}/plugins/none/style.css")
+          if [ -z "$body" ] || grep -q '<center>nginx' <<<"$body"; then
+            echo "::error::nginx answered /plugins/ itself instead of passing it to GLPI"
+            exit 1
+          fi
+
       - name: Assert app + web report healthy
         run: |
           set -eu
