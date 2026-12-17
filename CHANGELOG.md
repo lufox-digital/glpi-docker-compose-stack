@@ -76,6 +76,10 @@ deployment of [GLPI](https://glpi-project.org/) built around a purpose-built
   on the order in which the Docker engine applies the mounts, that tmpfs covered
   the php-fpm socket volume at `/run/php-fpm`, and every PHP request returned
   502 (seen on Docker 29.8). The tmpfs now covers only `/run/nginx`.
+- `compose.yml` pulled `glpi-php-fpm`, `ofelia` and `phpbu-docker` from
+  `ghcr.io/netresearch`, where the images are no longer rebuilt. They now come
+  from `ghcr.io/lufox-digital`. A deployment that mirrors or allow-lists image
+  sources has to add the new location.
 
 ### Security
 
