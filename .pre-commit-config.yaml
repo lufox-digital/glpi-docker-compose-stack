@@ -31,14 +31,14 @@ repos:
 
   # shellcheck — bin/*.sh helpers + rootfs/usr/local/bin/entrypoint.sh.
   - repo: https://github.com/koalaman/shellcheck-precommit
-    rev: v0.11.0
+    rev: v0.12.0
     hooks:
       - id: shellcheck
 
   # hadolint — Dockerfile lint (reads the repo's .hadolint.yaml). The -docker
   # variant needs no local hadolint install.
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.16.1
     hooks:
       - id: hadolint-docker
 
