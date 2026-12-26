@@ -380,7 +380,7 @@ services:
       - glpi
 
   scheduler:
-    image: ghcr.io/lufox-digital/ofelia:latest@sha256:130ea17e460454ef1758b66706c4222e3c1e2e69b983ee655532a9de11476939
+    image: ghcr.io/lufox-digital/ofelia:latest@sha256:29dbf481e6e88cd431626cfb9c217195497833681f1c63db5b24507dec71a8b4
     restart: unless-stopped
     mem_limit: 64m
     cpus: 0.25
