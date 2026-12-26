@@ -239,7 +239,7 @@ docker compose up -d
 
 Dated tags from before 2026-12-04 exist only under the former name
 `ghcr.io/netresearch`. To run one, also set
-`GLPI_IMAGE=ghcr.io/lufox-digital/glpi-php-fpm` in `.env` and verify the image
+`GLPI_IMAGE=ghcr.io/netresearch/glpi-php-fpm` in `.env` and verify the image
 first as described in [SECURITY.md](../SECURITY.md): that name now belongs to
 another organisation. Remove the line again when you return to a current tag.
 
