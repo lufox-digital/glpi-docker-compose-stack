@@ -106,8 +106,11 @@ ENV GLPI_CONFIG_DIR=/etc/glpi \
 # Runtime libraries (no -dev) the extensions link against, plus the small
 # operational toolset the entrypoint/healthcheck need (tini for signal
 # handling, su-exec for privilege drop, fcgi for the cgi-fcgi healthcheck).
+# `apk add` leaves the packages of the base image as they are, so `apk upgrade`
+# brings in the fixes that Alpine published after the base image was built.
 RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin@sha256:884a8acc7c2ead5091d93aa584d2af7f339ece214071c0abc80e0dae29093747,source=/pie,target=/usr/local/bin/pie \
     set -eux; \
+    apk upgrade --no-cache; \
     apk add --no-cache \
         bash ca-certificates curl tini su-exec fcgi tzdata \
         icu-libs libpng libjpeg-turbo freetype libzip \
