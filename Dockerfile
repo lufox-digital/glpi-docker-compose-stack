@@ -25,7 +25,7 @@
 # renovate: datasource=docker depName=php versioning=docker
 ARG PHP_VERSION=8.5
 # renovate: datasource=docker depName=alpine versioning=docker
-ARG ALPINE_VERSION=3.24
+ARG ALPINE_VERSION=3.25
 
 # =====================================================================
 # Stage 1: fetch — download + verify the bundled GLPI release tarball
