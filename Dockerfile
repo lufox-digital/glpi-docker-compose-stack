@@ -176,9 +176,7 @@ RUN set -eux; \
 # own /ping endpoint (configured in php-fpm.d/zz-glpi.conf) over the unix
 # socket — it proves the worker pool is alive, independent of DB/app state.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 \
-    CMD SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET \
-        cgi-fcgi -bind -connect /run/php-fpm/glpi.sock 2>/dev/null \
-        | grep -q "pong" || exit 1
+    CMD ["/bin/ash", "-o", "pipefail", "-c", "SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect /run/php-fpm/glpi.sock 2>/dev/null | grep -q pong || exit 1"]
 
 # Graceful php-fpm shutdown: tini forwards the orchestrator's SIGTERM, but
 # php-fpm reads SIGTERM as "fast shutdown" (kills in-flight requests). SIGQUIT
