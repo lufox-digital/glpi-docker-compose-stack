@@ -78,7 +78,10 @@ jobs:
             VCS_REF=${{ github.sha }}
           provenance: mode=max
           sbom: true
-          cache-from: type=gha,scope=glpi-${{ matrix.platform.arch }}
+          # The daily run exists to pick up new Alpine packages. With the cache,
+          # the package layer of an earlier run is restored while the base
+          # image stays the same. The run still writes the cache for the others.
+          cache-from: ${{ github.event_name != 'schedule' && format('type=gha,scope=glpi-{0}', matrix.platform.arch) || '' }}
           cache-to: type=gha,scope=glpi-${{ matrix.platform.arch }},mode=max
 
       - name: Attest per-arch image

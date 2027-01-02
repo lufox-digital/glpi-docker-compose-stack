@@ -106,8 +106,11 @@ ENV GLPI_CONFIG_DIR=/etc/glpi \
 # Runtime libraries (no -dev) the extensions link against, plus the small
 # operational toolset the entrypoint/healthcheck need (tini for signal
 # handling, su-exec for privilege drop, fcgi for the cgi-fcgi healthcheck).
+# `apk add` leaves the packages of the base image as they are, so `apk upgrade`
+# brings in the fixes that Alpine published after the base image was built.
 RUN --mount=type=bind,from=ghcr.io/php/pie:1.6.4-bin@sha256:884a8acc7c2ead5091d93aa584d2af7f339ece214071c0abc80e0dae29093747,source=/pie,target=/usr/local/bin/pie \
     set -eux; \
+    apk upgrade --no-cache; \
     apk add --no-cache \
         bash ca-certificates curl tini su-exec fcgi tzdata \
         icu-libs libpng libjpeg-turbo freetype libzip \
@@ -176,9 +179,7 @@ RUN set -eux; \
 # own /ping endpoint (configured in php-fpm.d/zz-glpi.conf) over the unix
 # socket — it proves the worker pool is alive, independent of DB/app state.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 \
-    CMD SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET \
-        cgi-fcgi -bind -connect /run/php-fpm/glpi.sock 2>/dev/null \
-        | grep -q "pong" || exit 1
+    CMD ["/bin/ash", "-o", "pipefail", "-c", "SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect /run/php-fpm/glpi.sock 2>/dev/null | grep -q pong || exit 1"]
 
 # Graceful php-fpm shutdown: tini forwards the orchestrator's SIGTERM, but
 # php-fpm reads SIGTERM as "fast shutdown" (kills in-flight requests). SIGQUIT
